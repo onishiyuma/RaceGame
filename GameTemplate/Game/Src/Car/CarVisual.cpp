@@ -12,10 +12,14 @@ void CarVisual::Update(
 	const Quaternion& rotation)
 {
 	// 物理状態から車体モデルの姿勢を更新する。
+	// Cancel the model's 90-degree X-axis tilt before applying the vehicle pose.
+	Quaternion modelCorrection;
+	modelCorrection.SetRotationDegX(-90.0f);
+	const Quaternion modelRotation = rotation * modelCorrection;
 	m_modelInstance.SetTRS(
 		position,
-		rotation,
-		Vector3::One
+		modelRotation,
+		Vector3(0.2f, 0.2f, 0.2f)
 	);
 
 	m_modelInstance.Update();

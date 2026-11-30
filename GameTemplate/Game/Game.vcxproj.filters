@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <Filter Include="system">
@@ -66,6 +66,9 @@
     <ClCompile Include="Scene\DebugScene.cpp">
       <Filter>Scene</Filter>
     </ClCompile>
+    <ClCompile Include="Scene\RaceScene.cpp">
+      <Filter>Scene</Filter>
+    </ClCompile>
     <ClCompile Include="Src\Ui\UIAnimation.cpp">
       <Filter>Src\Ui</Filter>
     </ClCompile>
@@ -84,6 +87,12 @@
     <ClCompile Include="Src\Ui\LoadingUI.cpp" />
     <ClCompile Include="Result.cpp" />
     <ClCompile Include="Scene\TitleScene.cpp" />
+    <ClCompile Include="Src\Car\CarMovement.cpp">
+      <Filter>Src\Car</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Car\CarCollider.cpp">
+      <Filter>Src\Car</Filter>
+    </ClCompile>
     <ClCompile Include="SoundOption.cpp" />
     <ClCompile Include="Src\Sound\GameSoundEngine.cpp" />
   </ItemGroup>
@@ -131,6 +140,9 @@
     <ClInclude Include="Scene\DebugScene.h">
       <Filter>Scene</Filter>
     </ClInclude>
+    <ClInclude Include="Scene\RaceScene.h">
+      <Filter>Scene</Filter>
+    </ClInclude>
     <ClInclude Include="Src\Ui\UIAnimation.h">
       <Filter>Src\Ui</Filter>
     </ClInclude>
@@ -149,6 +161,15 @@
     <ClInclude Include="Src\Ui\LoadingUI.h" />
     <ClInclude Include="Result.h" />
     <ClInclude Include="Scene\TitleScene.h" />
+    <ClInclude Include="Src\Car\CarMovement.h">
+      <Filter>Src\Car</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Car\CarCollider.h">
+      <Filter>Src\Car</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Car\CarSurfaceNormal.h">
+      <Filter>Src\Car</Filter>
+    </ClInclude>
     <ClInclude Include="SoundOption.h" />
     <ClInclude Include="Src\Sound\GameSoundEngine.h" />
   </ItemGroup>

@@ -3,7 +3,7 @@
 
 namespace
 {
-	constexpr float UNITY_TO_ENGINE_LENGTH = 9.0f;	//Unityの距離単位をエンジン側の距離単位へ変換する倍率。
+	constexpr float UNITY_TO_ENGINE_LENGTH = 50.0f;	//Unityの距離単位をエンジン側の距離単位へ変換する倍率。
 	constexpr float UNITY_TO_ENGINE_SCALE = 390.0f;	//Unityのスケール単位をエンジン側のスケール単位へ変換する倍率。
 
 	/// <summary>

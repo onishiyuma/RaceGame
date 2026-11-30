@@ -2,7 +2,7 @@
 #include "TitleScene.h"
 #include "SoundOption.h"
 #include "Scene/SceneManager.h"
-#include "Scene/DebugScene.h"
+#include "Scene/RaceScene.h"
 
 namespace {
 	Vector4 SELECT_ICON_APLHA = { 1.0f,1.0f,1.0f,1.0f };/*選択されているアイコンの透明度。*/
@@ -60,7 +60,7 @@ void TitleScene::OnUpdate(float deltaTime)
 				/*シーンの切り替え。*/
 				auto sceneManager = GetSceneManager();
 				if (sceneManager) {
-					sceneManager->ChangeScene(std::make_unique<DebugScene>());
+					sceneManager->ChangeScene(std::make_unique<RaceScene>());
 				}
 			}
 		}
