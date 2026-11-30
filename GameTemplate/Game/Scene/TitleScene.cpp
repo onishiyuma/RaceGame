@@ -1,7 +1,7 @@
 #include "stdafx.h"
 #include "TitleScene.h"
 #include "Scene/SceneManager.h"
-#include "Scene/DebugScene.h"
+#include "Scene/RaceScene.h"
 
 TitleScene::~TitleScene()
 {
@@ -41,7 +41,7 @@ void TitleScene::OnUpdate(float deltaTime)
 			{
 				auto sceneManager = GetSceneManager();
 				if (sceneManager) {
-					sceneManager->ChangeScene(std::make_unique<DebugScene>());
+					sceneManager->ChangeScene(std::make_unique<RaceScene>());
 				}
 			}
 		}

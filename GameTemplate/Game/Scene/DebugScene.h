@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include "Scene/IScene.h"
 #include "AssetDatabase.h"
 #include "Stage/StageLoader/StageDefinition.h"
@@ -57,9 +57,12 @@ private:
 	/// <summary>
 	/// デバッグ用のカメラ操作。
 	/// </summary>
-	void UpdateDebugCamera();
+	void UpdateDebugCamera(float deltaTime);
 
 private:
+	Vector3 m_cameraPosition = Vector3::Zero;
+	float m_cameraYaw = 0.0f;
+	float m_cameraPitch = 0.0f;
 	Vector3 m_previousGravity = Vector3::Zero;
 	AssetDatabase m_assetDatabase;
 	CarDatabase m_carDatabase;

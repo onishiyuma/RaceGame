@@ -17,11 +17,11 @@ bool DebugScene::OnLoad()
 	//ステージをロードする
 	{
 		// コースのアセットIDとアセットの対応表を読み込む。
-		if (!m_assetDatabase.LoadDefinitions("Assets/assetsData/PhysicsDebugAssets.json"))return false;
+		if (!m_assetDatabase.LoadDefinitions("Assets/assetsData/Course01Assets.json"))return false;
 
 		// ステージ配置情報を読み込む。
 		if (!LoadStageDefinition(
-			"Assets/stage/PhysicsDebugStage.json",
+			"Assets/stage/Course01.json",
 			m_stageDefinition
 		))return false;
 
@@ -36,6 +36,7 @@ bool DebugScene::OnLoad()
 		}
 	}
 
+	/* 車の処理は自由カメラでのステージ確認中は無効にする。
 	//車をロードする
 	{
 		// 車のアセットIDとアセットの対応表を読み込む。
@@ -49,6 +50,8 @@ bool DebugScene::OnLoad()
 			m_carDatabase,
 			m_assetDatabase))return false;
 	}
+
+	*/
 
 	return true;
 }
@@ -71,6 +74,18 @@ bool DebugScene::OnInit()
 	}
 
 
+	// 先頭のスポーン地点の位置と向きからカメラを開始する。
+	auto spawnPoints = m_stage->GetObjectsOfType<SpawnPoint>();
+	if (spawnPoints.empty() || spawnPoints.front() == nullptr) return false;
+	const SpawnPoint* spawnPoint = spawnPoints.front();
+	m_cameraPosition = spawnPoint->GetPosition();
+	Vector3 forward(0.0f, 0.0f, 1.0f);
+	spawnPoint->GetRotation().Apply(forward);
+	m_cameraYaw = std::atan2(forward.x, forward.z);
+	m_cameraPitch = std::atan2(forward.y,
+		std::sqrt(forward.x * forward.x + forward.z * forward.z));
+
+	/* 車の処理は自由カメラでのステージ確認中は無効にする。
 	//車を作成。
 	{
 		// ステージからスポーン地点一覧を取得する。
@@ -188,6 +203,8 @@ bool DebugScene::OnInit()
 
 	}
 
+	*/
+
 	FadeManager::GetInstance()->ChangeFade(FadeManager::enFade_In, 1.5f);
 	return true;
 }
@@ -202,17 +219,19 @@ void DebugScene::OnActivate()
 	// デバッグカメラの遠クリップ距離を設定する。
 	constexpr float debugFarClip = 50000.0f;
 	g_camera3D->SetFar(debugFarClip);
-	UpdateDebugCamera();
+	UpdateDebugCamera(0.0f);
 }
 
 void DebugScene::OnUpdate(float deltaTime)
 {
+	UpdateDebugCamera(deltaTime);
 	// ステージ上のオブジェクトを更新する。
 	if (m_stage)
 	{
 		m_stage->Update();
 	}
 
+	/* 車の処理は自由カメラでのステージ確認中は無効にする。
 	// 車ごとの操作入力を作成する。
 	std::unordered_map<std::string, CarInput> inputs;
 
@@ -232,12 +251,13 @@ void DebugScene::OnUpdate(float deltaTime)
 
 	// 管理しているすべての車を更新する。
 	m_carManager.Update(inputs, deltaTime);
+	*/
+
 }
 
 void DebugScene::OnPostPhysicsUpdate()
 {
-	m_carManager.PostPhysicsUpdate();
-	UpdateDebugCamera();
+	// m_carManager.PostPhysicsUpdate();
 }
 
 void DebugScene::OnRender(RenderContext& renderContext)
@@ -247,7 +267,7 @@ void DebugScene::OnRender(RenderContext& renderContext)
 		m_stage->Render(renderContext);
 	}
 
-	m_carManager.Draw(renderContext);
+	// m_carManager.Draw(renderContext);
 }
 
 void DebugScene::OnDeactivate()
@@ -269,13 +289,41 @@ void DebugScene::OnUnload()
 	m_stage.reset();
 }
 
-void DebugScene::UpdateDebugCamera()
+void DebugScene::UpdateDebugCamera(float deltaTime)
 {
-	const Car* car = m_carManager.FindCar(m_playerCarInstanceId);
-	if (car == nullptr) return;
+	// ゲームが前面にあるときだけキーボード入力を受け付ける。
+	const bool active = GetActiveWindow() != nullptr && GetForegroundWindow() == GetActiveWindow();
+	const auto isDown = [active](int key) {
+		return active && (GetAsyncKeyState(key) & 0x8000) != 0;
+	};
 
-	const Vector3& position = car->GetPosition();
-	g_camera3D->SetPosition(position + Vector3(120.0f, 75.0f, -180.0f));
-	g_camera3D->SetTarget(position);
+	// 矢印キーで視点を回転する。真上・真下で視点が反転しないように制限する。
+	constexpr float rotationSpeed = 1.5f;
+	m_cameraYaw += (isDown(VK_RIGHT) - isDown(VK_LEFT)) * rotationSpeed * deltaTime;
+	m_cameraPitch += (isDown(VK_UP) - isDown(VK_DOWN)) * rotationSpeed * deltaTime;
+	constexpr float pitchLimit = 1.5f;
+	if (m_cameraPitch > pitchLimit) m_cameraPitch = pitchLimit;
+	if (m_cameraPitch < -pitchLimit) m_cameraPitch = -pitchLimit;
+
+	const Vector3 forward(
+		std::sin(m_cameraYaw) * std::cos(m_cameraPitch),
+		std::sin(m_cameraPitch),
+		std::cos(m_cameraYaw) * std::cos(m_cameraPitch));
+	const Vector3 right(std::cos(m_cameraYaw), 0.0f, -std::sin(m_cameraYaw));
+
+	// WASDで前後左右、E/Qで上昇・下降、Shiftを押している間は5倍速。
+	Vector3 movement = forward * static_cast<float>(isDown('W') - isDown('S'))
+		+ right * static_cast<float>(isDown('D') - isDown('A'));
+	movement.y += static_cast<float>(isDown('E') - isDown('Q'));
+	if (movement.LengthSq() > 0.0f)
+	{
+		movement.Normalize();
+		constexpr float moveSpeed = 100.0f;
+		const float speed = moveSpeed * (isDown(VK_SHIFT) ? 5.0f : 1.0f);
+		m_cameraPosition += movement * (speed * deltaTime);
+	}
+
+	g_camera3D->SetPosition(m_cameraPosition);
+	g_camera3D->SetTarget(m_cameraPosition + forward);
 	g_camera3D->Update();
 }

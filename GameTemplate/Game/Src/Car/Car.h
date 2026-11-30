@@ -1,9 +1,10 @@
 ﻿#pragma once
 #include "CarInput.h"
 #include "CarPerformance.h"
-#include"CarPhysicsState.h"
+#include "CarPhysicsState.h"
 #include "CarVisual.h"
-#include "CarPhysics.h"
+#include "CarMovement.h"
+#include "CarCollider.h"
 
 class ModelAssetDefinition;
 struct CarDefinition;
@@ -28,7 +29,8 @@ public:
 
 	void Render(RenderContext& renderContext);
 
-	const Vector3& GetPosition() const { return m_physics.GetState().position; }
+	const Vector3& GetPosition() const { return m_movement.GetState().position; }
+	const Quaternion& GetRotation() const { return m_movement.GetState().rotation; }
 
 	float GetSpeed() const { return m_speed; }
 
@@ -37,7 +39,8 @@ private:
 	float m_speed = 0.0f;
 
 private:
-	CarPhysics m_physics;
+	CarMovement m_movement;
+	CarCollider m_collider;
 	CarPerformance m_performance;
 	CarVisual m_visual;
 };

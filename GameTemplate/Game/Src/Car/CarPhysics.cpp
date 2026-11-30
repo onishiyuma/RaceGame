@@ -6,13 +6,6 @@
 
 namespace
 {
-	float Clamp(float value, float minValue, float maxValue)
-	{
-		if (value < minValue) return minValue;
-		if (value > maxValue) return maxValue;
-		return value;
-	}
-
 	constexpr float VEHICLE_SCALE = 50.0f;
 
 	constexpr float BODY_WIDTH = 2.0f * VEHICLE_SCALE;                 // 車体の幅
@@ -204,10 +197,10 @@ void CarPhysics::ApplyInput(const CarInput& input)
 	if (!m_vehicle)return;
 
 	// 入力を有効範囲に制限する。
-	const float accelerator = Clamp(input.accelerator, 0.0f, 1.0f);
-	const float brake = Clamp(input.brake, 0.0f, 1.0f);
-	const float steering = Clamp(input.steering, -1.0f, 1.0f);
-
+	const CarInput clampedInput = input.Clamped();
+	const float accelerator = clampedInput.accelerator;
+	const float brake = clampedInput.brake;
+	const float steering = clampedInput.steering;
 	//エンジンの力。
 	// ブレーキ中は駆動力を与えない。
 	const float engineForce =
