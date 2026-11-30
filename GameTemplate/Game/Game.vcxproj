@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|Win32">
@@ -235,8 +235,10 @@
     <ClCompile Include="Scene\SceneManager.cpp" />
     <ClCompile Include="Src\Car\CarCollider.cpp" />
     <ClCompile Include="Src\Car\CarMovement.cpp" />
+    <ClCompile Include="SoundOption.cpp" />
     <ClCompile Include="Src\Car\CarPhysics.cpp" />
     <ClCompile Include="Src\Fade\FadeManager.cpp" />
+    <ClCompile Include="Src\Sound\GameSoundEngine.cpp" />
     <ClCompile Include="Src\Ui\LoadingUI.cpp" />
     <ClCompile Include="Src\Ui\UIAnimation.cpp" />
     <ClCompile Include="Src\Ui\UIAnimationSequence.cpp" />
@@ -268,8 +270,12 @@
     <ClInclude Include="Src\Car\CarCollider.h" />
     <ClInclude Include="Src\Car\CarSurfaceNormal.h" />
     <ClInclude Include="Src\Car\CarMovement.h" />
+    <ClInclude Include="SoundOption.h">
+      <DeploymentContent>true</DeploymentContent>
+    </ClInclude>
     <ClInclude Include="Src\Car\CarPhysics.h" />
     <ClInclude Include="Src\Fade\FadeManager.h" />
+    <ClInclude Include="Src\Sound\GameSoundEngine.h" />
     <ClInclude Include="Src\Ui\LoadingUI.h" />
     <ClInclude Include="Src\Ui\UIAnimation.h" />
     <ClInclude Include="Src\Ui\UIAnimationSequence.h" />
