@@ -277,29 +277,19 @@ void RaceScene::OnUnload()
 
 void RaceScene::UpdateCamera()
 {
+	//プレイヤーの車を取得する。
 	const Car* car = m_carManager.FindCar(m_playerCarInstanceId);
 	if (car == nullptr) return;
 
 	const Vector3& position = car->GetPosition();
-	// Follow the vehicle heading while keeping the camera upright.
-	Vector3 forward(0.0f, 0.0f, 1.0f);
-	car->GetRotation().Apply(forward);
-	forward.y = 0.0f;
-	const float horizontalLength = std::sqrt(forward.x * forward.x + forward.z * forward.z);
-	if (horizontalLength > 0.0001f)
-	{
-		forward *= 1.0f / horizontalLength;
-	}
-	else
-	{
-		forward = Vector3(0.0f, 0.0f, 1.0f);
-	}
 
-	// Scale the follow framing to match the smaller vehicle.
-	const float followDistance = std::sqrt(240.0f * 240.0f + 360.0f * 360.0f);
-	constexpr float cameraHeight = 150.0f;
-	constexpr float lookAheadDistance = 120.0f;
-	g_camera3D->SetPosition(position - forward * followDistance + Vector3(0.0f, cameraHeight, 0.0f));
-	g_camera3D->SetTarget(position + forward * lookAheadDistance);
+	Vector3 offset(0.0f, 80.0f, -200.0f);
+	Vector3 target(0.0f, 0.0f, 120.0f);
+
+	car->GetRotation().Apply(offset);
+	car->GetRotation().Apply(target);
+
+	g_camera3D->SetPosition(position + offset);
+	g_camera3D->SetTarget(position + target);
 	g_camera3D->Update();
 }
