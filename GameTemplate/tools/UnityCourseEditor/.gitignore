@@ -107,3 +107,21 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Keep Unity asset GUIDs and package dependencies in source control
+!/Assets/**/*.meta
+!/Assets/Scripts/Debug/
+!/Assets/Scripts/Debug/LatencyCode.cs
+!/Assets/Photon/Fusion/Assemblies/Debug/
+!/Assets/Photon/Fusion/Assemblies/Debug/*.dll.debug
+!/Assets/Photon/Fusion/Assemblies/Release/
+!/Assets/Photon/Fusion/Assemblies/Release/*.dll.release
+!/Assets/Photon/Fusion/Plugins/NanoSockets/**/x86/
+!/Assets/Photon/Fusion/Plugins/NanoSockets/**/x64/
+!/Assets/Photon/Fusion/Plugins/NanoSockets/**/libnanosockets.*
+/Assets/**/*.pdb.meta
+/Assets/_Recovery.meta
+/Assets/_Recovery/
+!/Packages/
+!/Packages/manifest.json
+!/Packages/packages-lock.json
