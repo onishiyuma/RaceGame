@@ -7,11 +7,16 @@
 #include "Src/Race/RaceEntryDefinition.h"
 #include "Src/Car/Car.h"
 #include "Src/Car/CarManager.h"
-
+#include "Stage/StageObject.h"
 #include "Src/Car/CarController/PlayerController.h"
+#include "TreasureBoxManager.h"
+#include "CoinManager.h"
+
 /// <summary>
 /// レースを行うシーン。
 /// </summary>
+
+
 class RaceScene : public IScene
 {
 public:
@@ -69,4 +74,6 @@ private:
 	CarManager m_carManager;								//車を管理するクラス。
 	std::unique_ptr<PlayerController> m_playerController;	// プレイヤーの操作を管理する。
 	std::string m_playerCarInstanceId;						// プレイヤーが操作する車のインスタンスID。
+	TreasureBoxManager m_treasureBoxManager;				// 宝箱を管理する。
+	CoinManager m_coinManager;								// コインを管理する。
 };

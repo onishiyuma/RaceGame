@@ -57,6 +57,18 @@ public:
 		return result;
 	}
 
+	template<class T>
+	std::vector<T*> GetMutableObjectsOfType()
+	{
+		std::vector<T*> result;
+		for (auto& object : m_objects)
+		{
+			if (auto* target = dynamic_cast<T*>(object.get()))
+				result.push_back(target);
+		}
+		return result;
+	}
+
 private:
 	// Prop / BoostPad / ItemBox など
 	std::vector<std::unique_ptr<StageObject>> m_objects;

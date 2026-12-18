@@ -4,6 +4,8 @@
 #include "AssetDatabase.h"
 #include "Stage/Object/Prop.h"
 #include "Stage/Object/SpawnPoint.h"
+#include "TreasureBox.h"
+#include "Coin.h"
 
 
 
@@ -16,8 +18,7 @@ StageObjectFactory::StageObjectFactory()
 
 	m_creators["Coin"] = []
 		{
-			//return std::make_unique<Coin>();
-			return  std::make_unique<StageObject>();
+			return std::make_unique<Coin>();
 		};
 
 	m_creators["SpawnPoint"] = []
@@ -42,6 +43,12 @@ StageObjectFactory::StageObjectFactory()
 			//return std::make_unique<FinishLine>();
 			return  std::make_unique<StageObject>();
 		};
+
+	m_creators["TreasureBox"] = []
+		{
+			return std::make_unique<TreasureBox>();
+		};
+
 }
 
 std::unique_ptr<StageObject>

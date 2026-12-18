@@ -227,6 +227,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="AssetDatabase.cpp" />
+    <ClCompile Include="Coin.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="ModelResourceLoader.cpp" />
     <ClCompile Include="Result.cpp" />
@@ -258,9 +259,12 @@
     </ClCompile>
     <ClCompile Include="system\system.cpp" />
     <ClCompile Include="Scene\TitleScene.cpp" />
+    <ClCompile Include="TreasureBox.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="AssetDatabase.h" />
+    <ClInclude Include="Coin.h" />
+    <ClInclude Include="CoinManager.h" />
     <ClInclude Include="ModelResourceLoader.h" />
     <ClInclude Include="Result.h" />
     <ClInclude Include="Scene\DebugScene.h" />
@@ -294,6 +298,8 @@
     <ClInclude Include="stdafx.h" />
     <ClInclude Include="system\system.h" />
     <ClInclude Include="Scene\TitleScene.h" />
+    <ClInclude Include="TreasureBox.h" />
+    <ClInclude Include="TreasureBoxManager.h" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\k2Engine\k2Engine.vcxproj">
