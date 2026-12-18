@@ -12,6 +12,7 @@
 #include "Stage/Object/SpawnPoint.h"
 #include "Src/Car/CarController/PlayerController.h"
 
+
 bool RaceScene::OnLoad()
 {
 	//ステージをロードする
@@ -68,6 +69,11 @@ bool RaceScene::OnInit()
 		))return false;
 
 		m_stage = std::move(stage);
+
+		// ステージ上の宝箱を宝箱マネージャーに登録する。
+		m_treasureBoxManager.Bind(*m_stage);
+		// ステージ上のコインをコインマネージャーに登録する。
+		m_coinManager.Bind(*m_stage);
 	}
 
 
@@ -218,6 +224,18 @@ void RaceScene::OnUpdate(float deltaTime)
 	if (m_stage)
 	{
 		m_stage->Update();
+
+		// 宝箱の取得判定と再生成を更新する。
+		m_treasureBoxManager.Update(
+			deltaTime,
+			m_carManager.FindCar(m_playerCarInstanceId)
+		);
+
+		// コインの取得判定と再生成を更新する。
+		m_coinManager.Update(
+			deltaTime,
+			m_carManager.FindCar(m_playerCarInstanceId)
+		);
 	}
 
 	// 車ごとの操作入力を作成する。
@@ -271,6 +289,13 @@ void RaceScene::OnUnload()
 	// 車を破棄する。
 	m_carManager.Clear();
 	m_raceEntries.clear();
+
+	// 宝箱への参照を手放してから、ステージを破棄する。
+	m_treasureBoxManager.Clear();
+
+	// コインへの参照を手放してから、ステージを破棄する。
+	m_coinManager.Clear();
+
 	// シーンが所有しているステージを破棄する。
 	m_stage.reset();
 }

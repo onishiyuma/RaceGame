@@ -12,6 +12,7 @@ public enum StageObjectType
     Goal,
     CameraTrack,
     finishLine,
+    TreasureBox,
 }
 
 public class StageObjectInfo : MonoBehaviour

@@ -69,6 +69,13 @@ bool LoadStageDefinition(const std::string& filepath, StageDefinition& outStageD
 				const Vector3 jsonPosition = ParseVector3(jsonObject.at("position"));
 				//Unityの座標系からエンジンの座標系へ変換する。
 				definition.position = UnityTransformConverter::ToEnginePosition(jsonPosition);
+
+				//// 確認用: 草以外のPropは位置を0にして、モデルの位置だけで出す
+				//if (definition.type == "Prop" && definition.assetId != "Grass")
+				//{
+				//	definition.position.x = 0.0f;
+				//	definition.position.z = 0.0f;
+				//}
 			}
 
 			//回転を設定
