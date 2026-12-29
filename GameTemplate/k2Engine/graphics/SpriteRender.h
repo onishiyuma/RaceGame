@@ -16,6 +16,15 @@ namespace nsK2Engine
 		void Init(const char* filePath, const float w, const float h, AlphaBlendMode alphaBlendMode = AlphaBlendMode_Trans);
 
 		/// <summary>
+		/// 円形の固定領域でスプライトをクリップして初期化
+		/// </summary>
+		/// <param name="filePath">ファイルパス</param>
+		/// <param name="w">画像の横幅</param>
+		/// <param name="h">画像の縦幅</param>
+		/// <param name="clipCircle">画面ピクセル座標の中心XYと半径Z</param>
+		void InitClipCircle(const char* filePath, const float w, const float h, const Vector4& clipCircle, AlphaBlendMode alphaBlendMode = AlphaBlendMode_Trans);
+
+		/// <summary>
 		/// 座標を設定
 		/// </summary>
 		/// <param name="pos">座標</param>
@@ -152,6 +161,7 @@ namespace nsK2Engine
 		}
 
 		Sprite m_sprite;												//スプライト
+		Vector4 m_clipCircle;											//固定円形クリップ領域
 		Vector3 m_position = Vector3::Zero;								//座標
 		Quaternion m_rotation = Quaternion::Identity;					//回転
 		Vector3 m_scale = Vector3::One;									//拡大率

@@ -30,6 +30,7 @@
     <ClCompile Include="collision\CollisionObject.cpp" />
     <ClCompile Include="graphics\FontRender.cpp" />
     <ClCompile Include="graphics\IRenderer.cpp" />
+    <ClCompile Include="graphics\SpriteAnimationRender.cpp" />
     <ClCompile Include="level3DRender\Level3DRender.cpp" />
     <ClCompile Include="graphics\light\SceneLight.cpp" />
     <ClCompile Include="graphics\ModelRender.cpp" />
@@ -52,6 +53,7 @@
     <ClInclude Include="collision\CollisionObject.h" />
     <ClInclude Include="graphics\FontRender.h" />
     <ClInclude Include="graphics\IRenderer.h" />
+    <ClInclude Include="graphics\SpriteAnimationRender.h" />
     <ClInclude Include="level3DRender\Level3DRender.h" />
     <ClInclude Include="graphics\light\SceneLight.h" />
     <ClInclude Include="graphics\ModelRender.h" />

@@ -640,7 +640,7 @@ void Result::Select()
 	if (g_pad[0]->IsTrigger(enButtonUp))
 	{
 		/*SE‚ð—¬‚·B*/
-		GameSoundEngine::GetInstance()->PlaySE(SEList_Select, 4.0f, true);
+		GameSoundEngine::GetInstance()->PlaySE(SEList_Select, 4.0f);
 
 		m_scaleAnimation->Reset();
 		if (m_currentSelect == enSelect_PlayGame)
@@ -654,7 +654,7 @@ void Result::Select()
 	else if (g_pad[0]->IsTrigger(enButtonDown))
 	{
 		/*SE‚ð—¬‚·B*/
-		GameSoundEngine::GetInstance()->PlaySE(SEList_Select, 4.0f, true);
+		GameSoundEngine::GetInstance()->PlaySE(SEList_Select, 4.0f);
 
 		m_scaleAnimation->Reset();
 		if (m_currentSelect == enSelect_Title)
@@ -688,6 +688,6 @@ void Result::Select()
 		m_isTriggerButtonA = true;
 
 		/*SE‚ð—¬‚·B*/
-		GameSoundEngine::GetInstance()->PlaySE(SEList_Decision, 4.0f, true);
+		GameSoundEngine::GetInstance()->PlaySE(SEList_Decision, 4.0f);
 	}
 }

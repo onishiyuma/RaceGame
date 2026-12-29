@@ -35,6 +35,24 @@ namespace nsK2Engine
 		{
 
 		}
+
+		/// <summary>
+		/// スプライトアニメーションの描画
+		/// </summary>
+		/// <param name="rc">レンダーコンテキスト</param>
+		virtual void OnRenderSpriteAnimation(RenderContext& rc)
+		{
+
+		}
+
+		/// <summary>
+		/// スプライトマスクの描画
+		/// </summary>
+		/// <param name="rc">レンダーコンテキスト</param>
+		virtual void OnRenderSpriteMask(RenderContext& rc)
+		{
+
+		}
 	};
 }
 

@@ -10,6 +10,7 @@
 #include"Scene/SceneManager.h"
 #include"Scene/DebugScene.h"
 #include "Scene/TitleScene.h"
+#include "InGameHUD.h"
 
 // K2EngineLowのグローバルアクセスポイント。
 K2EngineLow* g_k2EngineLow = nullptr;
@@ -22,8 +23,8 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPWSTR lpCmdLi
 	// ゲームの初期化。
 	InitGame(hInstance, hPrevInstance, lpCmdLine, nCmdShow, TEXT("Game"));
 
-	SceneManager* sceneManager = NewGO<SceneManager>(0);
-	sceneManager->Init(std::make_unique<TitleScene>());
+	//SceneManager* sceneManager = NewGO<SceneManager>(0);
+	//sceneManager->Init(std::make_unique<TitleScene>());
 
 	UIManager::CreateInstance();
 
@@ -33,6 +34,8 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPWSTR lpCmdLi
 	FadeManager::GetInstance()->SetTargetFede(LoadingUI::GetInstance()->GetLoadingTire());
 	GameSoundEngine::GetInstance()->CreateInstance();
 	GameSoundEngine::GetInstance()->Init();
+
+	auto test = NewGO<InGameHUD>(0);
 
 	// ここからゲームループ。
 	while (DispatchWindowMessage())

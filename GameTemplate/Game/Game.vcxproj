@@ -228,8 +228,13 @@
   <ItemGroup>
     <ClCompile Include="AssetDatabase.cpp" />
     <ClCompile Include="Coin.cpp" />
+    <ClCompile Include="CoinCount.cpp" />
+    <ClCompile Include="InGameHUD.cpp" />
+    <ClCompile Include="LapCount.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="Minimap.cpp" />
     <ClCompile Include="ModelResourceLoader.cpp" />
+    <ClCompile Include="Ranking.cpp" />
     <ClCompile Include="Result.cpp" />
     <ClCompile Include="Scene\DebugScene.cpp" />
     <ClCompile Include="Scene\RaceScene.cpp" />
@@ -238,7 +243,10 @@
     <ClCompile Include="Src\Car\CarMovement.cpp" />
     <ClCompile Include="SoundOption.cpp" />
     <ClCompile Include="Src\Car\CarPhysics.cpp" />
+    <ClCompile Include="Src\Direction\GameEnd.cpp" />
+    <ClCompile Include="Src\Direction\GameStart.cpp" />
     <ClCompile Include="Src\Fade\FadeManager.cpp" />
+    <ClCompile Include="Src\Item\ItemBoxUI.cpp" />
     <ClCompile Include="Src\Sound\GameSoundEngine.cpp" />
     <ClCompile Include="Src\Ui\LoadingUI.cpp" />
     <ClCompile Include="Src\Ui\UIAnimation.cpp" />
@@ -264,8 +272,13 @@
   <ItemGroup>
     <ClInclude Include="AssetDatabase.h" />
     <ClInclude Include="Coin.h" />
+    <ClInclude Include="CoinCount.h" />
     <ClInclude Include="CoinManager.h" />
+    <ClInclude Include="InGameHUD.h" />
+    <ClInclude Include="LapCount.h" />
+    <ClInclude Include="Minimap.h" />
     <ClInclude Include="ModelResourceLoader.h" />
+    <ClInclude Include="Ranking.h" />
     <ClInclude Include="Result.h" />
     <ClInclude Include="Scene\DebugScene.h" />
     <ClInclude Include="Scene\RaceScene.h" />
@@ -278,7 +291,10 @@
       <DeploymentContent>true</DeploymentContent>
     </ClInclude>
     <ClInclude Include="Src\Car\CarPhysics.h" />
+    <ClInclude Include="Src\Direction\GameEnd.h" />
+    <ClInclude Include="Src\Direction\GameStart.h" />
     <ClInclude Include="Src\Fade\FadeManager.h" />
+    <ClInclude Include="Src\Item\ItemBoxUI.h" />
     <ClInclude Include="Src\Sound\GameSoundEngine.h" />
     <ClInclude Include="Src\Ui\LoadingUI.h" />
     <ClInclude Include="Src\Ui\UIAnimation.h" />
