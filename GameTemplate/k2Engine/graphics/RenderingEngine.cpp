@@ -297,7 +297,7 @@ namespace nsK2Engine
 		ModelDraw(rc);
 
 		//トゥーンの描画処理を実行
-		m_tone.Execute(rc, m_mainRenderTarget);
+		//m_tone.Execute(rc, m_mainRenderTarget);
 
 		if (IsEnableBloom())
 		{
@@ -376,6 +376,9 @@ namespace nsK2Engine
 		{
 			//2D(フォントとスプライト)の描画
 			renderObj->OnRender2D(rc);
+
+			//スプライトアニメーションの描画
+			renderObj->OnRenderSpriteAnimation(rc);
 		}
 
 		//レンダリングターゲットへの書き込み終了待ち
