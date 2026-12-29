@@ -11,19 +11,8 @@ void UIManager::Update()
 	{
 		for (auto& ui : uiList)
 		{
-			ui->Update();
+			ui.update(ui.renderer);
 		}
-	}
-
-	/*UIアニメーションシーケンスの更新処理。*/
-	for (auto& anim : m_uiAnimationSequenceParallels)
-	{
-		anim->Update();
-	}
-
-	for (auto& anim : m_uiAnimationSequenceSerials)
-	{
-		anim->Update();
 	}
 }
 
@@ -34,7 +23,7 @@ void UIManager::Render(RenderContext& rc)
 	{
 		for (auto& ui : uiList)
 		{
-			ui->Draw(rc);
+			ui.draw(ui.renderer, rc);
 		}
 	}
 }
