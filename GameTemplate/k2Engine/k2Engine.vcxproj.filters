@@ -52,6 +52,7 @@
     <ClCompile Include="graphics\postEffect\Tone.cpp" />
     <ClCompile Include="ResourceManager.cpp" />
     <ClCompile Include="time\DelayTime.cpp" />
+    <ClCompile Include="graphics\SpriteAnimationRender.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="k2EnginePreCompile.h" />
@@ -70,5 +71,6 @@
     <ClInclude Include="graphics\postEffect\Tone.h" />
     <ClInclude Include="ResourceManager.h" />
     <ClInclude Include="time\DelayTime.h" />
+    <ClInclude Include="graphics\SpriteAnimationRender.h" />
   </ItemGroup>
 </Project>

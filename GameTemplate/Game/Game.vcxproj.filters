@@ -99,6 +99,14 @@
       <Filter>Stage\Object</Filter>
     </ClCompile>
     <ClCompile Include="Coin.cpp" />
+    <ClCompile Include="Minimap.cpp" />
+    <ClCompile Include="Ranking.cpp" />
+    <ClCompile Include="InGameHUD.cpp" />
+    <ClCompile Include="LapCount.cpp" />
+    <ClCompile Include="CoinCount.cpp" />
+    <ClCompile Include="Src\Item\ItemBoxUI.cpp" />
+    <ClCompile Include="Src\Direction\GameEnd.cpp" />
+    <ClCompile Include="Src\Direction\GameStart.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="stdafx.h" />
@@ -184,6 +192,14 @@
     </ClInclude>
     <ClInclude Include="Coin.h" />
     <ClInclude Include="CoinManager.h" />
+    <ClInclude Include="Minimap.h" />
+    <ClInclude Include="Ranking.h" />
+    <ClInclude Include="InGameHUD.h" />
+    <ClInclude Include="LapCount.h" />
+    <ClInclude Include="CoinCount.h" />
+    <ClInclude Include="Src\Item\ItemBoxUI.h" />
+    <ClInclude Include="Src\Direction\GameEnd.h" />
+    <ClInclude Include="Src\Direction\GameStart.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Stage\Object\SpawnPoint.cpp">

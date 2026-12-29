@@ -259,4 +259,5 @@ void UIAnimationBase::Reset()
 	m_isEnd = false;
 	m_isReverse = false;
 	m_isCurrentReverseState = false;
+	ResetRender();
 }

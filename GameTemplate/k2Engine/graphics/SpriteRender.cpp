@@ -4,7 +4,7 @@
 namespace nsK2Engine
 {
 	//初期化
-	void SpriteRender::Init(const char* filePath, const float w, const float h, AlphaBlendMode alphaBlendMode)
+	void SpriteRender::Init(const char* filePath, const float w, const float h , AlphaBlendMode alphaBlendMode)
 	{
 		//スプライトの初期化
 		SpriteInitData spriteInitData;
@@ -18,6 +18,22 @@ namespace nsK2Engine
 		//描画モードを指定
 		spriteInitData.m_alphaBlendMode = alphaBlendMode;
 		//初期化
+		m_sprite.Init(spriteInitData);
+	}
+
+	//初期化(円形クリップ)
+	void SpriteRender::InitClipCircle(const char* filePath, const float w, const float h, const Vector4& clipCircle, AlphaBlendMode alphaBlendMode)
+	{
+		m_clipCircle = clipCircle;
+
+		SpriteInitData spriteInitData;
+		spriteInitData.m_ddsFilePath[0] = filePath;
+		spriteInitData.m_fxFilePath = "Assets/shader/spriteClip.fx";
+		spriteInitData.m_width = w;
+		spriteInitData.m_height = h;
+		spriteInitData.m_expandConstantBuffer = &m_clipCircle;
+		spriteInitData.m_expandConstantBufferSize = sizeof(m_clipCircle);
+		spriteInitData.m_alphaBlendMode = alphaBlendMode;
 		m_sprite.Init(spriteInitData);
 	}
 

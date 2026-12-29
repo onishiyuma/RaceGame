@@ -152,7 +152,7 @@ void SoundOption::InitSoundBackGround()
 	m_soundBackGround.Update();
 
 	/*UIマネージャーに追加。*/
-	UIManager::GetInstance()->AddUI(&m_soundBackGround);
+	UIManager::GetInstance()->AddUI(&m_soundBackGround, 2);
 }
 
 /*バーの初期化。*/
@@ -164,7 +164,7 @@ void SoundOption::InitBar(EnSoundType soundType, int index)
 	m_bar[soundType].Update();
 
 	/*UIマネージャーに追加。*/
-	UIManager::GetInstance()->AddUI(&m_bar[soundType]);
+	UIManager::GetInstance()->AddUI(&m_bar[soundType], 2);
 }
 
 /*ゲージの初期化。*/
@@ -179,7 +179,7 @@ void SoundOption::InitGauge(EnSoundType soundType, int index)
 	m_gaugeBaseScale[soundType] = m_gauge[soundType].GetScale();
 
 	/*UIマネージャーに追加。*/
-	UIManager::GetInstance()->AddUI(&m_gauge[soundType]);
+	UIManager::GetInstance()->AddUI(&m_gauge[soundType], 2);
 }
 
 /*各サウンドを設定する項目テキストの初期化。*/
@@ -191,7 +191,7 @@ void SoundOption::InitSoundOptionText(EnSoundType soundType, int index)
 	m_soundOptionText[soundType].Update();
 
 	/*UIマネージャーに追加。*/
-	UIManager::GetInstance()->AddUI(&m_soundOptionText[soundType]);
+	UIManager::GetInstance()->AddUI(&m_soundOptionText[soundType], 2);
 }
 
 /*つまみの初期化。*/
@@ -203,7 +203,7 @@ void SoundOption::InitKnob(EnSoundType soundType, int index)
 	m_knob[soundType].Update();
 
 	/*UIマネージャーに追加。*/
-	UIManager::GetInstance()->AddUI(&m_knob[soundType], 2);
+	UIManager::GetInstance()->AddUI(&m_knob[soundType], 4);
 }
 
 /*サウンドアイコンの初期化。*/
@@ -215,7 +215,7 @@ void SoundOption::InitSoundIcon(EnSoundType soundType, EnSoundIconType soundIcon
 	m_soundIcon[soundType][soundIconType].Update();
 
 	/*UIマネージャーに追加。*/
-	UIManager::GetInstance()->AddUI(&m_soundIcon[soundType][soundIconType]);
+	UIManager::GetInstance()->AddUI(&m_soundIcon[soundType][soundIconType], 2);
 }
 
 /*各音量のテキストの初期化。*/
@@ -228,7 +228,7 @@ void SoundOption::InitSoundVolumeText(EnSoundType soundType, EnPlace place, EnNu
 	m_soundVolumeText[soundType][place][number].Update();
 
 	/*UIマネージャーに追加。*/
-	UIManager::GetInstance()->AddUI(&m_soundVolumeText[soundType][place][number]);
+	UIManager::GetInstance()->AddUI(&m_soundVolumeText[soundType][place][number], 2);
 }
 
 /*サウンド設定テキストの初期化。*/
@@ -240,7 +240,7 @@ void SoundOption::InitSoundSettingText()
 	m_soundSettingText.Update();
 
 	/*UIマネージャーに追加。*/
-	UIManager::GetInstance()->AddUI(&m_soundSettingText);
+	UIManager::GetInstance()->AddUI(&m_soundSettingText, 2);
 }
 
 /*Bボタンで戻るテキストの初期化。*/
@@ -252,7 +252,7 @@ void SoundOption::InitReturnBButtonText()
 	m_returnBButtonText.Update();
 
 	/*UIマネージャーに追加。*/
-	UIManager::GetInstance()->AddUI(&m_returnBButtonText);
+	UIManager::GetInstance()->AddUI(&m_returnBButtonText, 2);
 }
 
 /*光るつまみの初期化。*/
@@ -265,7 +265,7 @@ void SoundOption::InitKnobLight()
 	m_knobLight.Update();
 
 	/*UIマネージャーに追加。*/
-	UIManager::GetInstance()->AddUI(&m_knobLight, 1);
+	UIManager::GetInstance()->AddUI(&m_knobLight, 3);
 }
 
 /*アニメーションの初期化。*/
@@ -321,10 +321,13 @@ void SoundOption::CalcVolumeNumverDisplayData(EnSoundType soundType, float volum
 /*プレイヤー側の操作。*/
 void SoundOption::Operation()
 {
+	/*最初の更新処理のみプレイヤー側の操作を受け付けない。*/
+	if (!m_isFirstUpdate) { m_isFirstUpdate = true; return; }
+
 	if (g_pad[0]->IsTrigger(enButtonB))
 	{
 		/*SEを流す。*/
-		GameSoundEngine::GetInstance()->PlaySE(SEList_Cancel, 4.0f, true);
+		GameSoundEngine::GetInstance()->PlaySE(SEList_Cancel, 4.0f);
 
 		/*更新処理の無効化。*/
 		DisableUpdate();

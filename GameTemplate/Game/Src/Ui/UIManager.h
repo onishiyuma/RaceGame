@@ -1,5 +1,4 @@
 #pragma once
-#include "UIAnimationSequence.h"
 /**
  * @file UIManager.h。
  * @brief UIマネージャークラス。
@@ -27,17 +26,18 @@ public:/*メンバ関数。*/
 	 * @param ui 描画するUI。
 	 * @param order 描画順序。
 	 */
-	inline void AddUI(SpriteRender* ui, int order = 0)
+	template <typename T>
+	inline void AddUI(T* ui, int order = 0)
 	{
-		m_uiList.at(order).push_back(ui);
+		m_uiList.at(order).push_back(CreateUIEntry(ui));
 	}
 
 	template <typename T>
-	void AddUIs(T& uis)
+	void AddUIs(T& uis, int order = 0)
 	{
 		for (auto& ui : uis)
 		{
-			AddUI(ui.get());
+			AddUI(ui.get(), order);
 		}
 	}
 
@@ -45,12 +45,14 @@ public:/*メンバ関数。*/
 	 * @brief 描画しているUIの削除。
 	 * @param ui 描画しているUI。
 	 */
-	void DeleteUI(SpriteRender* ui)
+	template <typename T>
+	void DeleteUI(T* ui)
 	{
 		for (auto& uiList : m_uiList) {
-			auto it = std::find(uiList.begin(), uiList.end(), ui);
+			auto it = std::find_if(uiList.begin(), uiList.end(),
+				[ui](const UIListEntry& entry) { return entry.renderer == ui; });
 			if (it != uiList.end()) {
-				g_renderingEngine->DeleteRenderObject(ui);
+				g_renderingEngine->DeleteRenderObject(it->renderer);
 				uiList.erase(it);
 				break; /*削除が完了したらループを抜ける。*/
 			}
@@ -70,12 +72,14 @@ public:/*メンバ関数。*/
 	 * @brief UIの描画を有効化。
 	 * @param ui 描画するUI。
 	 */
-	void EnableDrawUI(SpriteRender* ui)
+	template <typename T>
+	void EnableDrawUI(T* ui)
 	{
 		for (auto& uiList : m_uiList) {
-			auto it = std::find(uiList.begin(), uiList.end(), ui);
+			auto it = std::find_if(uiList.begin(), uiList.end(),
+				[ui](const UIListEntry& entry) { return entry.renderer == ui; });
 			if (it != uiList.end()) {
-				ui->EnableDraw();
+				it->setDrawing(it->renderer, true);
 				break; // 削除が完了したらループを抜ける
 			}
 		}
@@ -85,60 +89,16 @@ public:/*メンバ関数。*/
 	 * @brief UIの描画を無効化。
 	 * @param ui 描画しているUI。
 	 */
-	void DisableDrawUI(SpriteRender* ui)
+	template <typename T>
+	void DisableDrawUI(T* ui)
 	{
 		for (auto& uiList : m_uiList) {
-			auto it = std::find(uiList.begin(), uiList.end(), ui);
+			auto it = std::find_if(uiList.begin(), uiList.end(),
+				[ui](const UIListEntry& entry) { return entry.renderer == ui; });
 			if (it != uiList.end()) {
-				ui->DisableDraw();
+				it->setDrawing(it->renderer, false);
 				break; // 削除が完了したらループを抜ける
 			}
-		}
-	}
-
-public:/*メンバ関数。*/
-
-	/**
-	 * @brief UIアニメーションシーケンス(並列)の追加。
-	 * @param animSequence UIアニメーションシーケンス(並列)。
-	 */
-	void AddUIAnimationSequence(std::shared_ptr<UIAnimationSequenceParallel> animSequence)
-	{
-		m_uiAnimationSequenceParallels.push_back(animSequence);
-	}
-
-	/**
-	 * @brief UIアニメーションシーケンス(直列)の追加。
-	 * @param animSequence UIアニメーションシーケンス(直列)。
-	 */
-	void AddUIAnimationSequence(std::shared_ptr<UIAnimationSequenceSerial> animSequence)
-	{
-		m_uiAnimationSequenceSerials.push_back(animSequence);
-	}
-
-	/**
-	 * @brief UIアニメーションシーケンス(並列)の削除。
-	 * @param animSequence UIアニメーションシーケンス(並列)。
-	 */
-	void DeleteUIAnimationSequence(std::shared_ptr<UIAnimationSequenceParallel> animSequence)
-	{
-		auto it = std::find(m_uiAnimationSequenceParallels.begin(), m_uiAnimationSequenceParallels.end(), animSequence);
-		if (it != m_uiAnimationSequenceParallels.end())
-		{
-			m_uiAnimationSequenceParallels.erase(it);
-		}
-	}
-
-	/**
-	 * @brief UIアニメーションシーケンス(直列)の削除。
-	 * @param animSequence UIアニメーションシーケンス(直列)。
-	 */
-	void DeleteUIAnimationSequence(std::shared_ptr<UIAnimationSequenceSerial> animSequence)
-	{
-		auto it = std::find(m_uiAnimationSequenceSerials.begin(), m_uiAnimationSequenceSerials.end(), animSequence);
-		if (it != m_uiAnimationSequenceSerials.end())
-		{
-			m_uiAnimationSequenceSerials.erase(it);
 		}
 	}
 
@@ -173,10 +133,35 @@ public:/*シングルトン用のメンバ関数。*/
 	}
 
 private:/*メンバ変数。*/
-	typedef std::list<SpriteRender*> UIList;/*UIの描画リスト。*/
+	struct UIListEntry
+	{
+		IRenderer* renderer;
+		void (*update)(IRenderer*);
+		void (*draw)(IRenderer*, RenderContext&);
+		void (*setDrawing)(IRenderer*, bool);
+	};
+
+	template <typename T>
+	static UIListEntry CreateUIEntry(T* ui)
+	{
+		return {
+			ui,
+			[](IRenderer* renderer) { static_cast<T*>(renderer)->Update(); },
+			[](IRenderer* renderer, RenderContext& rc) { static_cast<T*>(renderer)->Draw(rc); },
+			[](IRenderer* renderer, bool enabled) {
+				auto* typedRenderer = static_cast<T*>(renderer);
+				if (enabled) {
+					typedRenderer->EnableDraw();
+				}
+				else {
+					typedRenderer->DisableDraw();
+				}
+			}
+		};
+	}
+
+	typedef std::list<UIListEntry> UIList;/*UIの描画リスト。*/
 	std::array<UIList, 10> m_uiList;/*UIの描画リスト。*/
-	std::vector<std::shared_ptr<UIAnimationSequenceParallel>> m_uiAnimationSequenceParallels;/*UIアニメーションシーケンスリスト(並列)。*/
-	std::vector<std::shared_ptr<UIAnimationSequenceSerial>> m_uiAnimationSequenceSerials;/*UIアニメーションシーケンスリスト(直列)。*/
 
 private:/*シングルトン用の変数。*/
 	static UIManager* m_instance;/*シングルトンインスタンス。*/

@@ -40,6 +40,11 @@ public:/*メンバ関数。*/
 	void Reset();
 
 	/**
+	 * @brief アニメーションさせるスプライトのリセット処理。
+	 */
+	virtual void ResetRender() = 0;
+
+	/**
 	* @brief アニメーションの再生終了したか？
 	* @return trueなら再生終了している。
 	*/
@@ -263,6 +268,15 @@ public:
 		return *this;
 	}
 
+	/**
+	 * @brief アニメーションさせるスプライトのリセット処理。
+	 */
+	inline void ResetRender() override
+	{
+		m_render->SetPosition(m_basePosition);
+		m_render->Update();
+	}
+
 private:
 
 	/**
@@ -347,6 +361,15 @@ public:
 		rot.SetRotationDegZ(angle);
 		m_targetRotation = m_baseRotation * rot;
 		return *this;
+	}
+
+	/**
+	 * @brief アニメーションさせるスプライトのリセット処理。
+	 */
+	inline void ResetRender() override
+	{
+		m_render->SetRotation(m_baseRotation);
+		m_render->Update();
 	}
 
 private:
@@ -440,6 +463,15 @@ public:
 		m_baseScale = Vector2{ m_render->GetScale().x,m_render->GetScale().y };
 		m_targetScale = Vector2{ m_baseScale.x,m_baseScale.y + y };
 		return *this;
+	}
+
+	/**
+	 * @brief アニメーションさせるスプライトのリセット処理。
+	 */
+	inline void ResetRender() override
+	{
+		m_render->SetScale({ m_baseScale.x,m_baseScale.y,m_render->GetScale().z });
+		m_render->Update();
 	}
 
 private:
@@ -548,6 +580,15 @@ public:
 		return *this;
 	}
 
+	/**
+	 * @brief アニメーションさせるスプライトのリセット処理。
+	 */
+	inline void ResetRender() override
+	{
+		m_render->SetMulColor({ m_baseColor.x,m_baseColor.y,m_baseColor.z,m_render->GetMulColor().a });
+		m_render->Update();
+	}
+
 private:
 
 	/**
@@ -602,6 +643,15 @@ public:
 		m_baseAlpha = m_render->GetMulColor().a;
 		m_targetAlpha = m_render->GetMulColor().a + alpha;
 		return *this;
+	}
+
+	/**
+	 * @brief アニメーションさせるスプライトのリセット処理。
+	 */
+	inline void ResetRender() override
+	{
+		m_render->SetMulColor({ m_render->GetMulColor().x,m_render->GetMulColor().y,m_render->GetMulColor().z,m_baseAlpha });
+		m_render->Update();
 	}
 
 private:

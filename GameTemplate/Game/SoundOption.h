@@ -127,6 +127,7 @@ public:/*メンバ関数。*/
 	{
 		EnableDrawUI();
 		Activate();
+		m_isFirstUpdate = false;
 	}
 
 	/**
@@ -164,6 +165,7 @@ private:/*メンバ変数。*/
 	int m_soundVolumes[enSoundType_Num] = { 0 };/*各サウンドの音量。*/
 	int m_soundMaxVolume = 100;/*最大音量。*/
 	bool m_isSlide = false;/*スライドしているか？*/
+	bool m_isFirstUpdate = false;/*最初の更新処理。*/
 	EnSoundType m_currentSelectSoundType = enSoundType_Master;/*現在選択しているサウンドの種類。*/
 
 private:/*スプライトのファイルパス。*/
